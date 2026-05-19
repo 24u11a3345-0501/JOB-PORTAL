@@ -1,0 +1,267 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0"/>
+  <title>Job Portal Project</title>
+
+  <style>
+    * {
+      margin: 0;
+      padding: 0;
+      box-sizing: border-box;
+      font-family: Arial, sans-serif;
+    }
+
+    body {
+      background: #f4f6f9;
+    }
+
+    header {
+      background: #1e3a8a;
+      color: white;
+      padding: 15px;
+      text-align: center;
+    }
+
+    nav {
+      background: #2563eb;
+      display: flex;
+      justify-content: center;
+      gap: 20px;
+      padding: 10px;
+    }
+
+    nav a {
+      color: white;
+      text-decoration: none;
+      font-weight: bold;
+    }
+
+    .container {
+      width: 90%;
+      max-width: 1000px;
+      margin: 30px auto;
+    }
+
+    .card {
+      background: white;
+      padding: 20px;
+      margin-bottom: 20px;
+      border-radius: 10px;
+      box-shadow: 0 2px 8px rgba(0,0,0,0.1);
+    }
+
+    h2 {
+      margin-bottom: 15px;
+      color: #1e3a8a;
+    }
+
+    input, textarea, select {
+      width: 100%;
+      padding: 10px;
+      margin: 10px 0;
+      border-radius: 5px;
+      border: 1px solid #ccc;
+    }
+
+    button {
+      background: #2563eb;
+      color: white;
+      padding: 10px 20px;
+      border: none;
+      border-radius: 5px;
+      cursor: pointer;
+    }
+
+    button:hover {
+      background: #1d4ed8;
+    }
+
+    .job {
+      border: 1px solid #ddd;
+      padding: 15px;
+      border-radius: 8px;
+      margin-top: 10px;
+    }
+
+    footer {
+      text-align: center;
+      padding: 15px;
+      background: #1e3a8a;
+      color: white;
+      margin-top: 30px;
+    }
+
+    .hidden {
+      display: none;
+    }
+  </style>
+</head>
+
+<body>
+
+  <header>
+    <h1>Online Job Portal</h1>
+    <p>Find Your Dream Job</p>
+  </header>
+
+  <nav>
+    <a href="#register">Register</a>
+    <a href="#login">Login</a>
+    <a href="#jobs">Jobs</a>
+  </nav>
+
+  <div class="container">
+
+    <!-- Registration Form -->
+    <div class="card" id="register">
+      <h2>User Registration</h2>
+
+      <input type="text" id="regName" placeholder="Full Name">
+      <input type="email" id="regEmail" placeholder="Email">
+      <input type="password" id="regPassword" placeholder="Password">
+
+      <select id="regRole">
+        <option value="">Select Role</option>
+        <option>Job Seeker</option>
+        <option>Employer</option>
+      </select>
+
+      <button onclick="register()">Register</button>
+
+      <p id="registerMsg"></p>
+    </div>
+
+    <!-- Login Form -->
+    <div class="card" id="login">
+      <h2>User Login</h2>
+
+      <input type="email" id="loginEmail" placeholder="Email">
+      <input type="password" id="loginPassword" placeholder="Password">
+
+      <button onclick="login()">Login</button>
+
+      <p id="loginMsg"></p>
+    </div>
+
+    <!-- Job Posting -->
+    <div class="card hidden" id="jobSection">
+      <h2>Post a Job</h2>
+
+      <input type="text" id="jobTitle" placeholder="Job Title">
+      <input type="text" id="company" placeholder="Company Name">
+      <textarea id="jobDesc" placeholder="Job Description"></textarea>
+
+      <button onclick="postJob()">Post Job</button>
+    </div>
+
+    <!-- Job Listings -->
+    <div class="card" id="jobs">
+      <h2>Available Jobs</h2>
+
+      <div id="jobList">
+
+        <div class="job">
+          <h3>Frontend Developer</h3>
+          <p><strong>Company:</strong> Tech Solutions</p>
+          <p>Looking for HTML, CSS, JavaScript developer.</p>
+        </div>
+
+        <div class="job">
+          <h3>Backend Developer</h3>
+          <p><strong>Company:</strong> CodeWorld</p>
+          <p>Experience in Node.js and databases required.</p>
+        </div>
+
+      </div>
+    </div>
+
+  </div>
+
+  <footer>
+    <p>© 2026 Online Job Portal Project</p>
+  </footer>
+
+  <script>
+    let users = [];
+
+    function register() {
+      let name = document.getElementById("regName").value;
+      let email = document.getElementById("regEmail").value;
+      let password = document.getElementById("regPassword").value;
+      let role = document.getElementById("regRole").value;
+
+      if(name === "" || email === "" || password === "" || role === "") {
+        document.getElementById("registerMsg").innerHTML =
+          "Please fill all fields.";
+        document.getElementById("registerMsg").style.color = "red";
+        return;
+      }
+
+      users.push({name, email, password, role});
+
+      document.getElementById("registerMsg").innerHTML =
+        "Registration Successful!";
+      document.getElementById("registerMsg").style.color = "green";
+
+      document.getElementById("regName").value = "";
+      document.getElementById("regEmail").value = "";
+      document.getElementById("regPassword").value = "";
+      document.getElementById("regRole").value = "";
+    }
+
+    function login() {
+      let email = document.getElementById("loginEmail").value;
+      let password = document.getElementById("loginPassword").value;
+
+      let user = users.find(
+        u => u.email === email && u.password === password
+      );
+
+      if(user) {
+        document.getElementById("loginMsg").innerHTML =
+          "Login Successful! Welcome " + user.name;
+        document.getElementById("loginMsg").style.color = "green";
+
+        document.getElementById("jobSection").classList.remove("hidden");
+      } else {
+        document.getElementById("loginMsg").innerHTML =
+          "Invalid Email or Password";
+        document.getElementById("loginMsg").style.color = "red";
+      }
+    }
+
+    function postJob() {
+      let title = document.getElementById("jobTitle").value;
+      let company = document.getElementById("company").value;
+      let desc = document.getElementById("jobDesc").value;
+
+      if(title === "" || company === "" || desc === "") {
+        alert("Please fill all job fields.");
+        return;
+      }
+
+      let jobList = document.getElementById("jobList");
+
+      let newJob = document.createElement("div");
+      newJob.classList.add("job");
+
+      newJob.innerHTML = `
+        <h3>${title}</h3>
+        <p><strong>Company:</strong> ${company}</p>
+        <p>${desc}</p>
+      `;
+
+      jobList.appendChild(newJob);
+
+      document.getElementById("jobTitle").value = "";
+      document.getElementById("company").value = "";
+      document.getElementById("jobDesc").value = "";
+
+      alert("Job Posted Successfully!");
+    }
+  </script>
+
+</body>
+</html>
